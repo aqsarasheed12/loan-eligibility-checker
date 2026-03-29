@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>LoanIQ — Eligibility Checker</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <div class="bg-grid"></div>
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+
+  <header>
+    <div class="logo">Loan<span>IQ</span></div>
+    <p class="tagline">Smart eligibility. Instant clarity.</p>
+  </header>
+
+  <main>
+    <div class="card">
+      <div class="card-label">Application Form</div>
+
+      <div class="field-group">
+        <div class="field">
+          <label for="name">Full Name</label>
+          <input type="text" id="name" placeholder="Aqsa Rasheed" />
+        </div>
+        <div class="field">
+          <label for="salary">Monthly Salary (PKR)</label>
+          <input type="number" id="salary" placeholder="50,000" />
+        </div>
+      </div>
+
+      <div class="field-group">
+        <div class="field">
+          <label for="expenses">Monthly Expenses (PKR)</label>
+          <input type="number" id="expenses" placeholder="20,000" />
+        </div>
+        <div class="field">
+          <label for="loan">Loan Amount (PKR)</label>
+          <input type="number" id="loan" placeholder="500,000" />
+        </div>
+      </div>
+
+      <div class="field-group">
+        <div class="field">
+          <label for="period">Loan Period (months)</label>
+          <input type="number" id="period" placeholder="24" />
+        </div>
+        <div class="field">
+          <label for="rate">Interest Rate (% per year)</label>
+          <input type="number" id="rate" placeholder="12" step="0.1"/>
+        </div>
+      </div>
+
+      <button onclick="checkEligibility()">
+        <span class="btn-text">Check Eligibility</span>
+        <span class="btn-arrow">→</span>
+      </button>
+    </div>
+
+    <!-- Result Panel -->
+    <div class="result-card" id="resultCard">
+      <div class="result-inner">
+        <div class="result-icon" id="resultIcon"></div>
+        <div class="result-status" id="resultStatus"></div>
+        <div class="result-name" id="resultName"></div>
+
+        <div class="metrics" id="metrics">
+          <div class="metric">
+            <span class="metric-label">Monthly Installment</span>
+            <span class="metric-value" id="emi">—</span>
+          </div>
+          <div class="metric">
+            <span class="metric-label">Disposable Income</span>
+            <span class="metric-value" id="disposable">—</span>
+          </div>
+          <div class="metric">
+            <span class="metric-label">Debt-to-Income Ratio</span>
+            <span class="metric-value" id="dti">—</span>
+          </div>
+          <div class="metric">
+            <span class="metric-label">Total Repayment</span>
+            <span class="metric-value" id="total">—</span>
+          </div>
+        </div>
+
+        <div class="result-msg" id="resultMsg"></div>
+
+        <div class="bar-wrap">
+          <div class="bar-label">Eligibility Score</div>
+          <div class="bar-track">
+            <div class="bar-fill" id="barFill"></div>
+          </div>
+          <div class="bar-pct" id="barPct"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>Built with HTML · CSS · JS &nbsp; </p>
+    <p class="footer-name">Developed by Aqsa Rasheed</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
